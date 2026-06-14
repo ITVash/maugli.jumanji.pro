@@ -1,0 +1,6 @@
+{
+  "name": "Детский центр Джуманджи",
+  "description": "Современный детский развлекательный центр в ДНР. Незабываемые праздники, захватывающие квесты, профессиональные аниматоры и безопасная игровая зона.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

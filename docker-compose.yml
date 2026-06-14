@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  # Next.js Fullstack Web Application
+  nextjs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jumanji-web
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - APP_URL=http://localhost:3000
+    depends_on:
+      - postgres
+    restart: always
+
+  # Relational PostgreSQL Database Engine requested by prompt
+  postgres:
+    image: postgresql://neondb_owner:npg_thkyGmEq3TH2@ep-withered-credit-apdqjimo.c-7.us-east-1.aws.neon.tech/jumanjy?sslmode=require&channel_binding=require
+    container_name: jumanji-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=neondb_owner
+      - POSTGRES_PASSWORD=npg_thkyGmEq3TH2
+      - POSTGRES_DB=jumanjy
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  postgres_data:
